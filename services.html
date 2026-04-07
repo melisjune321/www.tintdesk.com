@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Services & Pricing — Tint Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0908;--cream:#f7f3ee;--rose:#c9a89a;--gold:#b8963e;
+  --gold-light:#d4af6a;--rose-light:#e8d5ce;--tan:#d4c4a8;
+  --text-mid:#4a4540;--border:rgba(184,150,62,.2);--white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',sans-serif;background:var(--cream);color:var(--black);overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3.5rem;background:rgba(247,243,238,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--black);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-mid);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* PAGE HERO */
+.page-hero{padding:10rem 3.5rem 5rem;background:var(--black);color:var(--cream);position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:60px;background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%)}
+.page-hero-inner{max-width:1200px;margin:0 auto}
+.page-label{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);margin-bottom:1.2rem;display:flex;align-items:center;gap:.75rem}
+.page-label::before{content:'';width:24px;height:1px;background:var(--gold-light)}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,5rem);font-weight:300;line-height:1.05;margin-bottom:1.5rem}
+.page-title em{font-style:italic;color:var(--rose)}
+.page-body{font-size:.95rem;line-height:1.8;color:rgba(247,243,238,.65);max-width:560px}
+
+/* LAYOUT */
+.content{padding:5rem 3.5rem;max-width:1200px;margin:0 auto}
+
+/* SECTION HEADERS */
+.section-mark{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
+.section-mark-line{flex:1;height:1px;background:var(--border)}
+.section-mark-text{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+
+/* RETAINER PACKAGES */
+.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:5rem}
+.pkg{background:var(--white);border:1px solid var(--border);padding:2.5rem;position:relative;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.pkg:hover{border-color:var(--gold);transform:translateY(-6px)}
+.pkg.featured{border-color:var(--gold);background:var(--black);color:var(--cream)}
+.pkg-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.pkg-tag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.2rem}
+.pkg:not(.featured) .pkg-tag{color:var(--rose)}
+.pkg.featured .pkg-tag{color:var(--gold-light)}
+.pkg-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;line-height:1.1;margin-bottom:.5rem}
+.pkg-price{font-size:1.5rem;font-family:'Cormorant Garamond',serif;font-weight:300;color:var(--gold);margin-bottom:.3rem}
+.pkg.featured .pkg-price{color:var(--gold-light)}
+.pkg-cadence{font-size:.75rem;color:var(--text-mid);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.pkg.featured .pkg-cadence{color:rgba(247,243,238,.5);border-color:rgba(255,255,255,.1)}
+.pkg-desc{font-size:.88rem;line-height:1.75;color:var(--text-mid);margin-bottom:1.5rem}
+.pkg.featured .pkg-desc{color:rgba(247,243,238,.65)}
+.pkg-features{list-style:none;flex:1;margin-bottom:2rem}
+.pkg-features li{font-size:.82rem;line-height:1.6;padding:.4rem 0 .4rem 1.2rem;position:relative;color:var(--text-mid);border-bottom:1px solid var(--border)}
+.pkg.featured .pkg-features li{color:rgba(247,243,238,.7);border-color:rgba(255,255,255,.08)}
+.pkg-features li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:.7rem}
+.pkg-features li:last-child{border-bottom:none}
+.btn-pkg{display:block;text-align:center;padding:.9rem;font-family:'Karla',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .25s}
+.btn-pkg-outline{border:1px solid var(--black);color:var(--black)}
+.btn-pkg-outline:hover{background:var(--black);color:var(--cream)}
+.btn-pkg-gold{background:var(--gold);color:var(--black);border:1px solid var(--gold)}
+.btn-pkg-gold:hover{background:var(--gold-light)}
+.btn-pkg-cream{background:var(--cream);color:var(--black);border:1px solid var(--cream)}
+.btn-pkg-cream:hover{background:var(--tan)}
+
+/* A LA CARTE */
+.alacarte-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:5rem}
+.ac-card{background:var(--white);border:1px solid var(--border);padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;transition:border-color .25s}
+.ac-card:hover{border-color:var(--gold)}
+.ac-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(184,150,62,.3);line-height:1;flex-shrink:0;width:2.5rem}
+.ac-content{}
+.ac-tag{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:.4rem}
+.ac-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;margin-bottom:.3rem}
+.ac-price{font-size:.82rem;color:var(--gold);font-weight:500;margin-bottom:.6rem}
+.ac-desc{font-size:.82rem;line-height:1.7;color:var(--text-mid)}
+
+/* FAQ */
+.faq{margin-bottom:5rem}
+.faq-item{border-bottom:1px solid var(--border);padding:1.5rem 0}
+.faq-q{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;margin-bottom:.6rem}
+.faq-a{font-size:.88rem;line-height:1.8;color:var(--text-mid)}
+
+/* CTA */
+.services-cta{background:var(--black);color:var(--cream);padding:4rem;text-align:center}
+.services-cta .page-label{justify-content:center;color:var(--gold-light)}
+.services-cta .page-label::before{background:var(--gold-light)}
+.services-cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;margin-bottom:1rem}
+.services-cta p{font-size:.9rem;color:rgba(247,243,238,.6);max-width:500px;margin:0 auto 2rem;line-height:1.8}
+.btn-cta{display:inline-block;padding:.9rem 2.4rem;background:var(--gold);color:var(--black);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .25s}
+.btn-cta:hover{background:var(--gold-light)}
+
+/* FOOTER */
+footer{background:var(--black);color:var(--cream);padding:2.5rem 3.5rem;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase}
+.footer-logo span{color:var(--gold)}
+.footer-links{display:flex;gap:2rem;list-style:none}
+.footer-links a{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(247,243,238,.45);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:.7rem;color:rgba(247,243,238,.3)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  nav{padding:1.25rem 1.5rem}
+  .nav-links{display:none}
+  .page-hero{padding:8rem 1.5rem 4rem}
+  .content{padding:3rem 1.5rem}
+  .packages-grid,.alacarte-grid{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Tint<span>.</span>Desk</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="subscribe.html">Free Audit</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-label">Services & Pricing</div>
+    <h1 class="page-title">Done-for-you systems.<br/><em>Real results.</em></h1>
+    <p class="page-body">All pricing in CAD. USD clients welcome; exchange rate typically works in your favour.</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- RETAINERS -->
+  <div class="section-mark">
+    <div class="section-mark-text">Monthly Retainers</div>
+    <div class="section-mark-line"></div>
+  </div>
+
+  <div class="packages-grid">
+
+    <div class="pkg reveal">
+      <div class="pkg-accent" style="background:linear-gradient(90deg,var(--tan),var(--rose))"></div>
+      <div class="pkg-tag">Entry Retainer</div>
+      <div class="pkg-name">The Foundation</div>
+      <div class="pkg-price">CA$197</div>
+      <div class="pkg-cadence">/ month</div>
+      <div class="pkg-desc">The baseline every service business needs — consistent email marketing without doing it yourself.</div>
+      <ul class="pkg-features">
+        <li>1 email campaign per month</li>
+        <li>Campaign strategy + copywriting</li>
+        <li>Klaviyo setup and scheduling</li>
+        <li>Monthly performance report</li>
+        <li>Contract required</li>
+      </ul>
+      <a href="subscribe.html" class="btn-pkg btn-pkg-outline">Get Started →</a>
+    </div>
+
+    <div class="pkg featured reveal">
+      <div class="pkg-accent" style="background:linear-gradient(90deg,var(--gold),var(--gold-light))"></div>
+      <div class="pkg-tag">⭑ Most Popular</div>
+      <div class="pkg-name">The Desk Setup</div>
+      <div class="pkg-price">CA$397</div>
+      <div class="pkg-cadence">/ month</div>
+      <div class="pkg-desc">Your backend, handled. Email marketing and content strategy covered every month — your two biggest time drains, gone.</div>
+      <ul class="pkg-features">
+        <li>Everything in The Foundation</li>
+        <li>Monthly content calendar + captions</li>
+        <li>2 email campaigns per month</li>
+        <li>30-min monthly strategy call</li>
+        <li>ManyChat keyword trigger setup</li>
+        <li>Priority response within 24 hrs</li>
+      </ul>
+      <a href="subscribe.html" class="btn-pkg btn-pkg-gold">Apply for a Spot →</a>
+    </div>
+
+    <div class="pkg reveal">
+      <div class="pkg-accent" style="background:linear-gradient(90deg,var(--rose),var(--gold))"></div>
+      <div class="pkg-tag">Full Service</div>
+      <div class="pkg-name">The Full Tint</div>
+      <div class="pkg-price">CA$697</div>
+      <div class="pkg-cadence">/ month · limited spots</div>
+      <div class="pkg-desc">The whole desk, not just part of it. Full backend operations management for the business owner who is done doing it alone.</div>
+      <ul class="pkg-features">
+        <li>Everything in The Desk Setup</li>
+        <li>Klaviyo flow build + management</li>
+        <li>Automation monitoring + updates</li>
+        <li>Weekly check-in calls</li>
+        <li>Monthly business ops report</li>
+        <li>Booking system optimization</li>
+      </ul>
+      <a href="subscribe.html" class="btn-pkg btn-pkg-outline">Apply for a Spot →</a>
+    </div>
+
+  </div>
+
+  <!-- À LA CARTE -->
+  <div class="section-mark">
+    <div class="section-mark-text">À La Carte — One-Time Projects</div>
+    <div class="section-mark-line"></div>
+  </div>
+
+  <div class="alacarte-grid">
+    <div class="ac-card reveal">
+      <div class="ac-num">01</div>
+      <div class="ac-content">
+        <div class="ac-tag">Flow Build</div>
+        <div class="ac-name">Klaviyo Welcome Sequence</div>
+        <div class="ac-price">From CA$297</div>
+        <div class="ac-desc">A 3–5 email welcome series that introduces your brand, builds trust, and moves new subscribers toward a purchase or booking.</div>
+      </div>
+    </div>
+    <div class="ac-card reveal">
+      <div class="ac-num">02</div>
+      <div class="ac-content">
+        <div class="ac-tag">Flow Build</div>
+        <div class="ac-name">Abandoned Cart / Booking Flow</div>
+        <div class="ac-price">From CA$247</div>
+        <div class="ac-desc">Recover lost revenue automatically. Built once, running forever — triggered every time someone leaves without completing.</div>
+      </div>
+    </div>
+    <div class="ac-card reveal">
+      <div class="ac-num">03</div>
+      <div class="ac-content">
+        <div class="ac-tag">Strategy</div>
+        <div class="ac-name">Email Audit + Action Plan</div>
+        <div class="ac-price">CA$197</div>
+        <div class="ac-desc">A full review of your current email setup with a prioritized list of what to fix, build, or delete. Delivered within 5 business days.</div>
+      </div>
+    </div>
+    <div class="ac-card reveal">
+      <div class="ac-num">04</div>
+      <div class="ac-content">
+        <div class="ac-tag">Automation</div>
+        <div class="ac-name">ManyChat Keyword Trigger Setup</div>
+        <div class="ac-price">From CA$147</div>
+        <div class="ac-desc">Set up automated Instagram DM responses to keyword triggers (e.g. "PORTAL", "BACKEND") to capture leads without lifting a finger.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section-mark">
+    <div class="section-mark-text">Common Questions</div>
+    <div class="section-mark-line"></div>
+  </div>
+
+  <div class="faq">
+    <div class="faq-item reveal">
+      <div class="faq-q">Do I need to already have a Klaviyo account?</div>
+      <div class="faq-a">No — if you don't have one, setup is part of the onboarding. Klaviyo has a free plan that works for most businesses starting out. I'll walk you through everything.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">What kind of businesses do you work with?</div>
+      <div class="faq-a">Service-based small businesses — coaches, consultants, beauty service providers, female founders, and online service providers. If you have an offer and a list (or want to build one), we can work together.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">Can I cancel my retainer?</div>
+      <div class="faq-a">Yes. All retainer packages are month-to-month with no long-term contracts. Contract required — no questions asked.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">Are prices in CAD or USD?</div>
+      <div class="faq-a">All pricing is in CAD. USD clients are welcome and the exchange rate typically works in your favour.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">How do I get started?</div>
+      <div class="faq-a">Start with the free audit — submit your info and get a review of your current email setup within 48 hours. From there we'll figure out which service is the right fit.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CTA -->
+<div class="services-cta">
+  <div class="page-label">Start Here</div>
+  <h2>Still deciding? Start with the free audit.<br/>No commitment.</h2>
+  <p>Submit your email and a brief note about your business. I'll send back a review of your current setup and what I'd fix first — within 48 hours.</p>
+  <a href="subscribe.html" class="btn-cta">Request Free Audit</a>
+</div>
+
+<footer>
+  <div class="footer-logo">Tint<span>.</span>Desk</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="subscribe.html">Free Audit</a></li>
+    <li><a href="https://instagram.com/tintdesk" target="_blank">@tintdesk</a></li>
+    <li><a href="mailto:info@tintdesk.ca">info@tintdesk.ca</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Tint Desk. Toronto, Ontario.</div>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
+},{threshold:.08});
+reveals.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

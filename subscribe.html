@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Email Audit — Tint Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0908;--cream:#f7f3ee;--rose:#c9a89a;--gold:#b8963e;
+  --gold-light:#d4af6a;--rose-light:#e8d5ce;--text-mid:#4a4540;--border:rgba(184,150,62,.2);--white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',sans-serif;background:var(--black);color:var(--cream);min-height:100vh;display:flex;flex-direction:column}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3.5rem;background:rgba(10,9,8,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(184,150,62,.12)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,243,238,.5);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+.audit-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden}
+.audit-wrap::before{content:'';position:absolute;top:10%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(ellipse at center,rgba(201,168,154,.08) 0%,transparent 70%);pointer-events:none}
+.audit-inner{max-width:560px;width:100%;position:relative;z-index:1}
+.audit-label{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem;justify-content:center}
+.audit-label::before,.audit-label::after{content:'';flex:1;height:1px;background:rgba(184,150,62,.25)}
+.audit-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;text-align:center;line-height:1.1;margin-bottom:1rem}
+.audit-title em{font-style:italic;color:var(--rose)}
+.audit-sub{font-size:.9rem;line-height:1.8;color:rgba(247,243,238,.55);text-align:center;margin-bottom:3rem}
+
+.form-card{background:rgba(255,255,255,.04);border:1px solid rgba(184,150,62,.15);padding:2.5rem}
+.form-group{margin-bottom:1.5rem}
+label{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(184,150,62,.2);color:var(--cream);font-family:'Karla',sans-serif;font-size:.9rem;padding:.85rem 1rem;outline:none;transition:border-color .2s}
+input::placeholder,textarea::placeholder{color:rgba(247,243,238,.25)}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{height:120px;resize:vertical}
+select{appearance:none;cursor:pointer}
+select option{background:var(--black)}
+.btn-submit{width:100%;padding:1rem;background:var(--gold);color:var(--black);font-family:'Karla',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:background .25s;margin-top:.5rem}
+.btn-submit:hover{background:var(--gold-light)}
+.form-note{font-size:.75rem;color:rgba(247,243,238,.35);text-align:center;margin-top:1rem;line-height:1.6}
+
+.what-you-get{max-width:560px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(184,150,62,.12)}
+.get-item{background:var(--black);padding:1.5rem;text-align:center}
+.get-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--gold);line-height:1}
+.get-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,243,238,.4);margin-top:.3rem}
+
+.success{display:none;text-align:center;padding:3rem}
+.success-icon{font-size:2.5rem;margin-bottom:1rem}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:.75rem}
+.success-body{font-size:.9rem;color:rgba(247,243,238,.6);line-height:1.8}
+
+footer{background:var(--black);border-top:1px solid rgba(184,150,62,.1);padding:2rem 3.5rem;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:.1em;text-transform:uppercase}
+.footer-logo span{color:var(--gold)}
+.footer-copy{font-size:.7rem;color:rgba(247,243,238,.25)}
+
+@media(max-width:640px){
+  nav{padding:1.25rem 1.5rem}.nav-links{display:none}
+  .audit-inner{padding:0}
+  footer{flex-direction:column;gap:1rem;text-align:center}
+  .what-you-get{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">Tint<span>.</span>Desk</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="audit-wrap">
+  <div class="audit-inner">
+    <div class="audit-label">Free Offer</div>
+    <h1 class="audit-title">Get your free<br/><em>email audit.</em></h1>
+    <p class="audit-sub">Submit your info and I'll send back a clear breakdown of your current email setup — what's working, what's broken, and what to fix first. Back to you within 48 hours.</p>
+
+    <div class="form-card">
+      <div id="audit-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="First name is fine" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@yourbusiness.com" />
+        </div>
+        <div class="form-group">
+          <label for="biz-type">Type of Business</label>
+          <select id="biz-type">
+            <option value="" disabled selected>Select one</option>
+            <option>Coach or Consultant</option>
+            <option>Beauty Service Provider</option>
+            <option>Online Service Business</option>
+            <option>Product-based Business</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="note">Tell Me About Your Email Setup</label>
+          <textarea id="note" placeholder="Do you have Klaviyo? What's not working? How big is your list? Anything helps."></textarea>
+        </div>
+        <!-- KLAVIYO EMBED GOES HERE — replace this button + the JS below with your Klaviyo form embed code -->
+        <button class="btn-submit" onclick="handleSubmit()">Request My Free Audit →</button>
+        <div class="form-note">No pitch. No pressure. Just a real look at your email backend.</div>
+      </div>
+      <div class="success" id="success">
+        <div class="success-icon">✦</div>
+        <div class="success-title">You're in the queue.</div>
+        <div class="success-body">Your audit request has been received. You'll hear back within 48 hours with a breakdown of your email setup and where to focus first.</div>
+      </div>
+    </div>
+
+    <div class="what-you-get">
+      <div class="get-item">
+        <div class="get-num">48h</div>
+        <div class="get-label">Turnaround</div>
+      </div>
+      <div class="get-item">
+        <div class="get-num">$0</div>
+        <div class="get-label">No Cost</div>
+      </div>
+      <div class="get-item">
+        <div class="get-num">0</div>
+        <div class="get-label">Commitment</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Tint<span>.</span>Desk</div>
+  <div class="footer-copy">© 2026 Tint Desk. Toronto, Ontario. · info@tintdesk.ca</div>
+</footer>
+
+<script>
+function handleSubmit(){
+  const name=document.getElementById('name').value;
+  const email=document.getElementById('email').value;
+  if(!name||!email){alert('Please fill in your name and email.');return;}
+  document.getElementById('audit-form').style.display='none';
+  document.getElementById('success').style.display='block';
+}
+</script>
+</body>
+</html>
